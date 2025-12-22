@@ -1,0 +1,41 @@
+name: Release Build
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Create release package
+        run: |
+          mkdir release-package
+          copy target\release\i-wanna-lock-keyboard.exe release-package\
+          ren release-package\i-wanna-lock-keyboard.exe iwlk.exe
+
+      - name: Create ZIP archive
+        run: |
+          Compress-Archive -Path release-package\* -DestinationPath iwlk.zip
+
+      - name: Create GitHub Release and upload asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: iwlk.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
