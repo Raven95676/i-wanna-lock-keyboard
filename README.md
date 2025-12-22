@@ -12,9 +12,9 @@ A simple tool for locking the keyboard or mouse when you don't want them to be a
 
 ![screenshot](./assets/screenshot.png)
 
-Click the corresponding button, and it will lock after a 3-second countdown. Click the gear to set a shortcut key for unlocking mouse.
+Click the corresponding button, and the keyboard will lock immediately, while the mouse will lock after a 3-second countdown. Click the gear icon to set a shortcut key for unlocking the mouse.
 
-点击对应按钮，将在3秒倒计时后锁定。点击齿轮图标可设置解锁鼠标的快捷键。
+点击对应按钮，键盘将立即锁定，鼠标将在3秒倒计时后锁定。点击齿轮图标可设置解锁鼠标的快捷键。
 
 By default, the shortcut to unlock the mouse is Ctrl+Alt+Q.
 
